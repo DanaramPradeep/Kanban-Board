@@ -1,0 +1,25 @@
+/* Simple Kanban Board */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --cork: #c8a97e; --cork-dark: #b8956a; --bg: #e8ddd0; --text: #2c2416; }
+html, body { height: 100%; }
+body { font-family: Arial, sans-serif; background: var(--bg); color: var(--text); }
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 15px 30px; background: rgba(180,145,100,0.35); border-bottom: 2px solid var(--cork-dark); }
+.brand-title { font-size: 28px; font-weight: bold; }
+.btn-add-col { display: flex; align-items: center; gap: 6px; padding: 8px 14px; background: var(--text); color: var(--bg); border: none; border-radius: 8px; cursor: pointer; }
+.board { flex: 1; display: flex; gap: 20px; padding: 25px; overflow-x: auto; }
+.column { flex-shrink: 0; width: 270px; background: rgba(185,150,105,0.3); border: 1.5px solid var(--cork-dark); border-radius: 12px; padding: 14px; }
+.column-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.column-title { font-size: 18px; font-weight: bold; border: none; background: transparent; outline: none; width: 100%; }
+.col-count { font-size: 11px; padding: 2px 7px; background: rgba(100,70,30,0.12); border-radius: 10px; color: #7a6a55; }
+.cards { display: flex; flex-direction: column; gap: 10px; min-height: 40px; }
+.card { position: relative; padding: 12px; border-radius: 6px; box-shadow: 2px 3px 8px rgba(60,40,10,0.2); cursor: grab; }
+.card:hover { transform: translateY(-2px); box-shadow: 4px 6px 15px rgba(60,40,10,0.25); }
+.card-text { font-size: 15px; font-weight: 600; color: #2c2010; }
+.btn-add-card { width: 100%; margin-top: 10px; padding: 8px; background: rgba(255,255,255,0.25); border: 1.5px dashed rgba(100,70,30,0.3); border-radius: 8px; color: #7a6a55; cursor: pointer; }
+.add-column-placeholder { flex-shrink: 0; width: 250px; min-height: 100px; border: 2px dashed rgba(100,70,30,0.25); border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #a99880; }
+.modal-overlay { position: fixed; inset: 0; background: rgba(40,25,10,0.45); z-index: 8888; display: none; align-items: center; justify-content: center; }
+.modal { background: #fff8f0; border-radius: 15px; padding: 25px; width: 90%; max-width: 400px; }
+.modal h3 { font-size: 22px; margin-bottom: 15px; }
+.modal input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 12px; }
+@media (max-width: 600px) { header { padding: 12px 18px; } .board { padding: 18px 14px; gap: 14px; } .column { width: 230px; } }
